@@ -69,8 +69,8 @@ Extra camera, or a light that needs charging? Open `tallybuddy.local` in any pho
 | | What it is | Status |
 |---|---|---|
 | **Tally Buddy Light L1** | The battery-powered tally light | In the works |
-| **Tally Buddy Hub for Mac** | The Hub as an app, so there's no board to buy | First version, not tested yet |
-| **Tally Buddy Hub** | The Hub on a small, low-cost board | Working, in testing |
+| **Tally Buddy Hub for Mac** | The Hub as an app, so there's no hardware to buy | First version, not tested yet |
+| **Tally Buddy Hub for ESP32** | The Hub on a small, low-cost ESP32-C3 | Working, in testing |
 | **Mobiles** | Any phone or tablet with a browser | Working, in testing |
 
 ## Questions or ideas
