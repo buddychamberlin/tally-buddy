@@ -32,7 +32,7 @@ Up to 24 cameras, live on any laptop.
 
 **Every light at a glance.** Battery, signal and camera number.
 
-![Lights page with two Lights](images/lights.png)
+![Devices page with three Lights and four Mobiles](images/devices.png)
 
 ## Short a light? Use a phone.
 
