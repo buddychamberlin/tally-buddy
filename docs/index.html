@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tally Buddy</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Wireless tally. One dashboard. Every camera. Meet the Tally Buddy Lights, L1 and LR1.">
+<link rel="canonical" href="https://tallybuddy.io/">
+<meta property="og:title" content="Tally Buddy">
+<meta property="og:description" content="Wireless tally. One dashboard. Every camera.">
+<meta property="og:url" content="https://tallybuddy.io/">
+<meta property="og:image" content="https://tallybuddy.io/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%230b0c0d'/%3E%3Crect x='3.5' y='3.5' width='21' height='21' rx='6' fill='none' stroke='white' stroke-width='2.4'/%3E%3Crect x='9.5' y='9.5' width='9' height='9' rx='2.4' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0c0d;--ink:#f5f6f7;--dim:#b4b8bf;--line:#2b2d31;--red:#c8171d;--in:max(20px,calc(50vw - 560px))}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);color-scheme:dark;font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,68px)}h2{font-size:clamp(32px,4.6vw,50px)}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+p{color:var(--dim)}a{color:inherit}img{display:block;max-width:100%;height:auto}
+section{padding:clamp(64px,9vw,112px) var(--in)}
+.shot{border-radius:14px;border:1px solid var(--line);width:100%}
+form{display:flex;gap:10px;flex-wrap:wrap;width:100%;max-width:470px}
+input{flex:1 1 210px;height:54px;border-radius:14px;border:1px solid #4a4d53;background:#17181a;color:var(--ink);font:inherit;padding:0 18px}
+input::placeholder{color:#989ca4}
+button,.btn{height:54px;border:0;border-radius:14px;background:var(--ink);color:#0b0c0d;font:600 17px Inter,system-ui,sans-serif;padding:0 26px;cursor:pointer}
+:focus-visible{outline:3px solid #ffb000;outline-offset:3px}
+.beta{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:11px;min-height:44px;font-size:16px;cursor:pointer}
+.beta input{appearance:none;flex:none;width:24px;height:24px;padding:0;border-radius:7px;display:grid;place-items:center;cursor:pointer;margin:0}
+.beta input:checked{background:#ffb000;border-color:#ffb000}
+.beta input:checked::after{content:"";width:6px;height:12px;border:solid #0b0c0d;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.say{flex-basis:100%;font-size:15px}.say:empty{display:none}
+.trap{position:absolute;left:-5000px}
+.has-poe{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 14px 7px 11px;border-radius:99px;background:#ffb000;color:#0b0c0d;font-size:15px;font-weight:600;line-height:1.3}
+.gpio .has-poe{background:#0b0c0d;color:#ffb000;margin:0}
+@media(max-width:480px){button{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px var(--in);background:#0b0c0dE8;backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;text-decoration:none}
+nav .btn{height:44px;font-size:15px;padding:0 18px;border-radius:12px;display:flex;align-items:center;text-decoration:none}
+</style>
+<nav>
+<a class="logo" href="#top"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" rx="7" stroke="currentColor" stroke-width="2.6"/><rect x="9" y="9" width="10" height="10" rx="2.5" fill="currentColor"/></svg>Tally Buddy</a>
+<a class="btn" href="#notify">Notify me</a>
+</nav>
+
+<style>
+.hero{display:grid;justify-items:center;text-align:center;gap:22px;padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(48px,6vw,76px)}
+.hero h1{font-size:clamp(42px,8.4vw,96px)}
+.hero form{justify-content:center}
+.soon{font-size:19px}
+</style>
+<section class="hero" id="top">
+<h1>Wireless tally.<br>One dashboard.<br>Every camera.</h1>
+<p class="soon">Going live soon. Be the first to know.</p>
+<form data-notify>
+<input type="email" name="field_0" id="email1" required autocomplete="email" placeholder="Your email" aria-label="Your email">
+<button>Notify me</button>
+<label class="beta"><input type="checkbox" name="field_3" id="beta1" value="Yes">I want to be a beta tester</label>
+<input class="trap" name="hpc4b27b6e-eb38-11e9-be00-06b4694bee2a" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="say" role="status"></p>
+</form>
+</section>
+
+<style>
+.l1{width:min(78vw,520px);aspect-ratio:73/32;border-radius:clamp(38px,9.6vw,66px);background:#fc3034;border:clamp(6px,1.2vw,9px) solid #c8171d;box-shadow:inset 0 0 34px #ff8a84,0 0 70px #ff2a2ec0,0 0 170px #ff2a2e80;margin:clamp(20px,4vw,44px) 0 clamp(34px,5vw,58px)}
+.meet{position:relative;isolation:isolate;display:grid;justify-items:center;text-align:center;border-top:1px solid var(--line)}
+.meet::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 62% 56% at 50% 28%,#b9151a94,#5b0d1055 54%,#0b0c0d00 100%)}
+.meet>p{font-size:19px;margin-top:14px}
+.meet .size,.meet .facts{width:100%;text-align:left}
+.size{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(28px,4vw,44px) 0}
+.size div{border-left:1px solid var(--line);padding-left:clamp(12px,2.4vw,26px)}
+.size b{display:block;font-size:clamp(44px,10vw,104px);line-height:1;letter-spacing:-.05em;font-weight:800}
+.size b i{font-style:normal;font-size:.5em;vertical-align:.55em;letter-spacing:0;margin-left:.06em}
+.size span{color:var(--dim);font-size:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:26px 34px}
+</style>
+<section class="meet">
+<div class="l1" role="img" aria-label="Illustration of the Tally Buddy Light L1 glowing red"></div>
+<h2>Meet the L1.</h2>
+<p>Small light. Impossible to miss.</p>
+<div class="size">
+<div><b>2.9<i>″</i></b><span>wide</span></div>
+<div><b>1.3<i>″</i></b><span>tall</span></div>
+<div><b>1.9<i>″</i></b><span>deep</span></div>
+</div>
+<div class="facts">
+<div><h3>8+ hour battery life.</h3><p>Charges over USB-C.</p></div>
+<div><h3>Completely wireless.</h3><p>Runs on your Wi-Fi.</p></div>
+<div><h3>Standard ¼″-20 mount.</h3></div>
+<div><h3>Lit edge to edge.</h3></div>
+</div>
+</section>
+
+<style>
+.long{position:relative;isolation:isolate;display:grid;justify-items:center;text-align:center;border-top:1px solid var(--line)}
+.long::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 62% 56% at 50% 34%,#0b8a3c94,#06401d55 54%,#0b0c0d00 100%)}
+.lr{background:#18b454;border-color:#0b7a37;box-shadow:inset 0 0 34px #86f0ae,0 0 70px #16c558a8,0 0 170px #16c55866}
+.long>p{font-size:19px;margin:14px 0 clamp(34px,5vw,52px)}
+.long .facts{width:100%;text-align:left}
+</style>
+<section class="long">
+<div class="l1 lr" role="img" aria-label="Illustration of the Tally Buddy Light LR1 glowing green"></div>
+<h2>Meet the LR1.</h2>
+<p>Same light. Long range radio.</p>
+<div class="facts">
+<div><h3>Built for big rooms.</h3><p>Up to ½ mile range.</p></div>
+<div><h3>Off the Wi-Fi.</h3><p>Runs on its own signal.</p></div>
+<div><h3>Long Range Add-on.</h3><p>One small box runs every LR1.</p><p class="has-poe"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-2v1a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-1H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 3v5h1.6V6zm3.5 0v5h1.6V6zm3.4 0v5h1.6V6zm3.5 0v5H18V6z"/></svg>Powered by PoE</p></div>
+<div><h3>Mix and match.</h3><p>L1 and LR1, on one dashboard.</p></div>
+</div>
+</section>
+
+<style>
+.gpio{background:#ffb000;color:#0b0c0d;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(36vw,300px));gap:34px clamp(18px,5vw,64px);align-items:center}
+.gpio p{color:#0b0c0d}
+.gpio .sub{font-size:19px;margin:14px 0 18px}
+.gpio .facts{grid-column:1/-1;gap:22px 34px}
+.gpio>svg{width:100%;height:auto;display:block;font:700 23px Inter,system-ui,sans-serif;text-anchor:middle}
+@media(max-width:480px){.gpio h2{font-size:29px}.gpio .sub{font-size:17px}}
+</style>
+<section class="gpio">
+<div>
+<h2>Tally Buddy GPIO.</h2>
+<p class="sub">Tally straight from your switcher.</p>
+<p class="has-poe"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-2v1a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-1H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 3v5h1.6V6zm3.5 0v5h1.6V6zm3.4 0v5h1.6V6zm3.5 0v5H18V6z"/></svg>Powered by PoE</p>
+</div>
+<svg viewBox="0 0 300 248" role="img" aria-label="Illustration of eight numbered inputs, 1 lit red and 2 lit green"><rect width="300" height="248" rx="34" fill="#0b0c0d"/><circle cx="48" cy="82" r="25" fill="#fc3034"/><text x="48" y="90" fill="#fff">1</text><circle cx="116" cy="82" r="25" fill="#22c55e"/><text x="116" y="90" fill="#0b0c0d">2</text><circle cx="184" cy="82" r="25" fill="#2b2d31"/><text x="184" y="90" fill="#fff">3</text><circle cx="252" cy="82" r="25" fill="#2b2d31"/><text x="252" y="90" fill="#fff">4</text><circle cx="48" cy="166" r="25" fill="#2b2d31"/><text x="48" y="174" fill="#fff">5</text><circle cx="116" cy="166" r="25" fill="#2b2d31"/><text x="116" y="174" fill="#fff">6</text><circle cx="184" cy="166" r="25" fill="#2b2d31"/><text x="184" y="174" fill="#fff">7</text><circle cx="252" cy="166" r="25" fill="#2b2d31"/><text x="252" y="174" fill="#fff">8</text></svg>
+<div class="facts">
+<div><h3>No computer.</h3><p>Tally Buddy runs right in the box.</p></div>
+<div><h3>8 cameras per box.</h3><p>Program and preview on every one. Need more? Add a box.</p></div>
+</div>
+</section>
+
+<style>
+.dash{background:#141517}
+.dash>p{margin:14px 0 34px;font-size:19px}
+.glance{margin-top:60px}.glance p{margin:4px 0 18px}
+</style>
+<section class="dash">
+<h2>Total control from your seat.</h2>
+<p>Up to 24 cameras, live on one page.</p>
+<img class="shot" src="images/overview.webp" width="1600" height="1000" alt="Overview with eight cameras, one on program and one on preview">
+<div class="glance"><h3>Every light at a glance.</h3><p>Check battery and signal, or change device settings on the fly.</p><img class="shot" loading="lazy" src="images/devices.webp" width="1600" height="931" alt="Devices page with four Lights on Wi-Fi and four on Long Range"></div>
+</section>
+
+<style>
+.works ul{list-style:none;padding:0;margin-top:34px}
+.works li{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;border-top:1px solid var(--line);font-size:clamp(18px,2.4vw,23px);font-weight:600}
+.ask{border-top:1px solid var(--line);padding-top:32px}.ask p{margin-top:2px}.ask form{max-width:760px;margin-top:18px}.ask .say{margin:0}
+.works span{display:inline-flex;align-items:center;gap:7px;flex:none;padding:6px 14px;border-radius:99px;font-size:15px;font-weight:600;line-height:1.4;color:#0b0c0d}
+.works .ok{background:#22c55e}.works .test{background:#ffb000}.works .later{background:#2b2d31;color:var(--ink)}
+</style>
+<section class="works">
+<h2>Works with your switcher.</h2>
+<!-- Status pills: class ok = Works, test = Testing, later = Future update -->
+<ul>
+<li>Blackmagic ATEM<span class="ok">Works</span></li>
+<li>Bitfocus Companion<span class="ok">Works</span></li>
+<li>Ross / TSL switchers<span class="test">Testing</span></li>
+<li>GPIO tally<span class="test">Testing</span></li>
+<li>vMix<span class="later">Future update</span></li>
+</ul>
+<div class="ask">
+<h3>Don’t see yours?</h3>
+<p>Tell us what you use. We’ll keep you posted.</p>
+<form data-notify data-done="Request received.">
+<input name="field_4" id="switcher" required maxlength="80" autocomplete="off" placeholder="Your switcher" aria-label="Your switcher">
+<input type="email" name="field_0" id="email3" required autocomplete="email" placeholder="Your email" aria-label="Your email">
+<button>Request it</button>
+<input class="trap" name="hpc4b27b6e-eb38-11e9-be00-06b4694bee2a" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="say" role="status"></p>
+</form>
+</div>
+</section>
+
+<style>
+.phones{background:#141517;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px 56px;align-items:center;padding-top:clamp(44px,6vw,68px);padding-bottom:clamp(44px,6vw,68px)}
+.phones h2{font-size:clamp(26px,3.2vw,34px)}
+.phones p{margin-top:10px;max-width:44ch}
+.phones img{border:7px solid #050505;border-radius:32px;width:100%;max-width:340px}
+@media(max-width:700px){.phones{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="phones">
+<div><h2>In a pinch? Use a phone.</h2><p>No app. Open the page, pick a camera, go.</p></div>
+<img loading="lazy" src="images/program.webp" width="1000" height="461" alt="Phone with a red screen, camera 1, Program">
+</section>
+
+<style>
+.end{background:var(--red);display:grid;justify-items:center;text-align:center;gap:24px}
+.end form{justify-content:center}.end p{color:#fff}.end h2{font-size:clamp(44px,7vw,76px)}.end input{background:#0b0c0d;border-color:#0b0c0d}
+footer{padding:34px var(--in) 44px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer a{display:inline-block;padding:6px 0;color:var(--ink)}
+footer p{max-width:62ch}
+</style>
+<section class="end" id="notify">
+<h2>Want in?</h2>
+<p class="soon">Be the first to know when we go live.</p>
+<form data-notify>
+<input type="email" name="field_0" id="email2" required autocomplete="email" placeholder="Your email" aria-label="Your email">
+<button>Notify me</button>
+<label class="beta"><input type="checkbox" name="field_3" id="beta2" value="Yes">I want to be a beta tester</label>
+<input class="trap" name="hpc4b27b6e-eb38-11e9-be00-06b4694bee2a" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="say" role="status"></p>
+</form>
+</section>
+<footer>
+<p>© 2026 Tiny Leaf LLC. Tally Buddy isn't affiliated with Blackmagic Design, Bitfocus or Ross Video.</p>
+<a href="https://github.com/buddychamberlin/tally-buddy">Tally Buddy on GitHub</a>
+</footer>
+
+<script>
+{
+// The EmailOctopus form. Its field names: field_0 email, field_3 Beta, field_4 Switcher.
+// reCAPTCHA has to be off in that form's settings, since only their own form can answer it.
+const SIGNUP='https://eocampaign1.com/form/48f690ec-0545-11f2-a98c-5bc6edcfc069';
+for(const link of document.querySelectorAll('nav .btn'))link.addEventListener('click',()=>setTimeout(()=>document.getElementById('email2').focus({preventScroll:true}),600));
+for(const form of document.querySelectorAll('[data-notify]'))form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const say=form.querySelector('.say'),button=form.querySelector('button');
+  if(!SIGNUP){say.textContent="Sign-ups aren't connected yet, so nothing was saved.";return}
+  button.disabled=true;
+  try{
+    const r=await (await fetch(SIGNUP,{method:'POST',body:new URLSearchParams(new FormData(form))})).json();
+    if(r.success){say.textContent=form.dataset.done||"You're in preview. We'll cue you when we go live.";form.reset()}
+    else say.textContent=r.error?.code==='INVALID_PARAMETERS'?'Check your email address and try again.':'That didn’t go through. Try again.';
+  }catch{say.textContent='That didn’t go through. Try again.'}
+  button.disabled=false;
+});
+}
+</script>
+</body>
+</html>
