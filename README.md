@@ -50,7 +50,7 @@ No app. Open the page, pick a camera, go.
 
 | Switcher | Status |
 |---|---|
-| Blackmagic ATEM, connected directly | In testing |
+| Blackmagic ATEM, connected directly | Tested |
 | Blackmagic ATEM, through [Bitfocus Companion](https://bitfocus.io/companion) | In testing |
 | Ross and others that send TSL tally | In the works |
 
